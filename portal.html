@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lantern Research Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/aurora.css" />
+  </head>
+  <body class="atlas-canvas">
+    <div class="sunrise"></div>
+    <div class="paper-grain"></div>
+
+    <header class="masthead">
+      <div class="brand">
+        <span class="badge">New</span>
+        <span>Lantern Atlas</span>
+      </div>
+      <nav class="masthead__meta">
+        <div>
+          <p class="eyebrow">Source types</p>
+          <strong>PDF · TXT · MD · JSON</strong>
+        </div>
+        <div>
+          <p class="eyebrow">Vector stack</p>
+          <strong>Chroma + OpenAI</strong>
+        </div>
+        <div>
+          <p class="eyebrow">Response style</p>
+          <strong>Cited, grounded answers</strong>
+        </div>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="story card">
+        <p class="eyebrow">Research workspace</p>
+        <h1>
+          Build a living briefing book.<br />
+          Interrogate it with sunlight.
+        </h1>
+        <p class="lede">
+          Upload a reference packet, let us normalize and tile the content, then ask pointed
+          questions to surface exactly what matters. Every answer cites the paragraph it came from.
+        </p>
+        <div class="story__grid">
+          <article>
+            <h3>Context clarity</h3>
+            <p>Answers stay short, cite context blocks like [2], and avoid speculation.</p>
+          </article>
+          <article>
+            <h3>Fast ingestion</h3>
+            <p>Drag-and-drop converts PDFs and text into overlapping slices in seconds.</p>
+          </article>
+          <article>
+            <h3>Fresh memory</h3>
+            <p>Re-upload anytime to overwrite the vault for a new research sprint.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="workspace-column">
+        <div class="upload card">
+          <header>
+            <div>
+              <p class="eyebrow">Upload panel</p>
+              <h2>Prime the vault</h2>
+            </div>
+            <span class="chip">Max 10MB</span>
+          </header>
+
+          <label class="dropzone" id="ingest-dropzone" for="document-input">
+            <span class="dropzone__icon">🗂️</span>
+            <strong>Select or drop a document</strong>
+            <small>We accept PDF, TXT, Markdown, JSON</small>
+          </label>
+          <input type="file" id="document-input" accept=".pdf,.txt,.md,.json" hidden />
+
+          <div id="ingest-state" class="ingest-status">Waiting for an upload</div>
+
+          <div class="shortcuts">
+            <div>
+              <span class="kbd">Shift</span>
+              <span class="kbd">Enter</span>
+              <small>New line inside the composer.</small>
+            </div>
+            <div>
+              <span class="kbd">Esc</span>
+              <small>Blur the composer.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="dialog card">
+          <header class="dialog__header">
+            <div>
+              <p class="eyebrow">Conversation</p>
+              <h2>Ask with confidence</h2>
+            </div>
+            <div class="status-light">
+              <span class="dot"></span>
+              <span>Ready</span>
+            </div>
+          </header>
+
+          <div class="dialog__body">
+            <ul id="thread-feed">
+              <li class="entry guide">
+                Upload a document to unlock the workspace. Every reply cites the chunk it came from.
+              </li>
+            </ul>
+            <div id="spinner" class="spinner hidden" aria-live="polite">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+          <form id="exchange-form" class="composer disabled">
+            <textarea
+              id="question-input"
+              rows="1"
+              placeholder="Upload a document, then ask a specific question."
+              disabled
+            ></textarea>
+            <button type="submit" title="Send" disabled>Send</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="scripts/orchestrator.js"></script>
+  </body>
+</html>
